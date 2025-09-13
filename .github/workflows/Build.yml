@@ -80,6 +80,10 @@ jobs:
           labels: ${{ steps.meta-core-r.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: |
+            REGISTRY=${{ env.REGISTRY }}
+            OWNER=${{ github.repository_owner }}
+            IMAGE=${{ env.IMAGE_NAME }}
 
       - name: Extract metadata (tags, labels) for core-python Docker
         id: meta-core-python
@@ -104,3 +108,7 @@ jobs:
           labels: ${{ steps.meta-core-python.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: |
+            REGISTRY=${{ env.REGISTRY }}
+            OWNER=${{ github.repository_owner }}
+            IMAGE=${{ env.IMAGE_NAME }}

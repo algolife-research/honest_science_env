@@ -1,5 +1,8 @@
 # Start from core image
-FROM core
+ARG REGISTRY=ghcr.io
+ARG OWNER=algolife-research
+ARG IMAGE=honest_science
+FROM ${REGISTRY}/${OWNER}/${IMAGE}:core
 
 # Install R and R dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
